@@ -1,0 +1,240 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Libros del bibliotecario</title>
+<meta name="claude:search" content="Catálogo en español de los 40 libros encantados que vende un bibliotecario en Minecraft Java 26.3. Se puede buscar, filtrar por objeto, ver precios por nivel en esmeraldas y simular el descuento de un aldeano curado.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* catálogo: cabecera, controles, rejilla de fichas */
+:root{--bg:#f1f0f7;--card:#fff;--fg:#1d1a2e;--mut:#5f5a78;--line:#d9d6e8;--acc:#6b3fd4;--em:#127a46;--track:#e6e4f0;--gold:#8a5a00}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15121f;--card:#1f1b2e;--fg:#ece9f7;--mut:#a39dbd;--line:#342e4a;--acc:#b393ff;--em:#4fd68b;--track:#2d2841;--gold:#f0bd57;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15121f;--card:#1f1b2e;--fg:#ece9f7;--mut:#a39dbd;--line:#342e4a;--acc:#b393ff;--em:#4fd68b;--track:#2d2841;--gold:#f0bd57;color-scheme:dark}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font:15px/1.55 Inter,system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:'Pixelify Sans',monospace;margin:0;line-height:1.15;text-wrap:balance}h1{font-size:2.3rem}h2{font-size:1.4rem;margin:28px 0 10px}h3{font-size:1.15rem}
+p{margin:6px 0}.mut{color:var(--mut)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+input[type=search],select{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);min-width:0}
+input[type=search]{flex:1 1 220px}
+label.chk{display:flex;gap:7px;align-items:center;padding:6px 2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;align-items:start}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;min-width:0}
+details[open]{border-color:var(--acc)}
+summary{cursor:pointer;padding:12px 14px;list-style:none;display:flex;gap:12px}summary::-webkit-details-marker{display:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.book{flex:none;width:30px;height:38px;background:var(--acc);border-radius:2px 5px 5px 2px;border-left:6px solid var(--fg);box-shadow:inset 0 -6px 0 var(--track)}
+.tes .book{background:var(--gold)}.mal .book{background:var(--mut)}
+.info{flex:1;min-width:0}.en{color:var(--mut);font-size:.85rem}
+.pr{color:var(--em);font-weight:600;font-variant-numeric:tabular-nums}
+.body{padding:0 14px 14px}
+.row{display:grid;grid-template-columns:34px 1fr 66px;gap:8px;align-items:center;font-variant-numeric:tabular-nums;font-size:.9rem}
+.tr{position:relative;height:10px;background:var(--track);border-radius:2px}.tr i{position:absolute;top:0;bottom:0;background:var(--em);border-radius:2px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:0 7px;margin:2px 4px 2px 0;font-size:.82rem}
+dt{font-weight:600;margin-top:10px}dd{margin:2px 0}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.tips div{border-top:3px solid var(--acc);padding-top:8px}
+.tabs{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px 14px}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+.items{display:flex;flex-wrap:wrap;gap:6px}.gl{font-size:.85rem;color:var(--mut);margin:10px 0 4px}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 16px}
+.picks label{display:flex;gap:8px;align-items:center;padding:4px 0}
+.step{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin:8px 0}
+.step.done{opacity:.55}.step header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.anvil{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;margin-top:8px}
+.slot{border:2px solid var(--line);border-radius:4px;background:var(--track);padding:8px;min-width:0;overflow-wrap:break-word}
+.slot small{display:block;color:var(--mut)}.plus{align-self:center;font-size:1.4rem}
+.total{font-size:1.05rem;margin:12px 0}
+.hero{background:#241b45;color:#f4f1ff;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);border-bottom:6px solid #8b5cf6}
+.hero>div{max-width:1000px;margin:auto;padding-block:30px 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero p{color:#cfc7ee;max-width:60ch}
+main{padding-top:0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.tabs button{text-align:left;padding:12px 14px;border-width:2px}
+.tabs b{display:block;font:700 1.15rem 'Pixelify Sans',monospace}.tabs span{font-size:.82rem;opacity:.85}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+.panel>h2{margin:0 0 8px;display:flex;gap:10px;align-items:center}
+.num{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:6px;background:var(--acc);color:var(--bg);font-size:1.1rem}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0;font-size:.88rem}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;background:var(--c)}
+.cA{--c:#2f7fd1}.cW{--c:#d0493f}.cT{--c:#c9820c}.cG{--c:#7c5ce0}.cC{--c:#77738c}
+.grid details{border-top:4px solid var(--c)}.grid .book{background:var(--c)}
+.items button{display:flex;flex-direction:column;align-items:center;gap:4px;width:92px;padding:8px 4px;font-size:.8rem;line-height:1.2;border-top:4px solid var(--c)}
+.items svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.picks{gap:8px}
+.picks label{border:2px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}
+.picks label:has(input:checked){border-color:var(--acc);background:var(--track);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 10px}
+.stats div{background:var(--track);border-radius:8px;padding:10px;text-align:center;font-size:.8rem;min-width:0}
+.stats b{display:block;font:700 1.7rem 'Pixelify Sans',monospace;color:var(--em)}
+.bar{height:12px;background:var(--track);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--em)}
+.step.next{border:3px solid var(--acc)}.badge{background:var(--acc);color:var(--bg);border-radius:4px;padding:0 8px;font-size:.8rem;font-weight:600}
+.anvil{grid-template-columns:1fr auto 1fr auto 1fr}
+.slot.obj{border-color:#2f7fd1}.slot.lib{border-color:#8b5cf6}.slot.res{border-style:dashed;border-color:var(--em)}
+.slot small{font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:.7rem}
+@media(max-width:640px){.anvil{grid-template-columns:1fr}.plus{justify-self:center}}
+</style>
+<header class="hero"><div>
+<h1>Libros del bibliotecario</h1>
+<p>Guía de encantamientos para Minecraft Java 26.3: qué libro comprar, cuánto cuesta y en qué orden juntarlo.</p>
+</div></header>
+<main>
+<nav class="tabs" aria-label="Secciones"><button id="t1"><b>Libros</b><span>Precios y para qué sirve cada uno</span></button><button id="t2"><b>Yunque</b><span>En qué orden combinarlos</span></button></nav>
+<section id="v1">
+<div class="legend"><span class="cA"><i></i>Armadura</span><span class="cW"><i></i>Armas</span><span class="cT"><i></i>Herramientas</span><span class="cG"><i></i>Sirve para varios</span><span class="cC"><i></i>Maldición</span></div>
+<p class="mut">Toca un libro para ver los detalles. Cada compra pide además 1 libro normal.</p>
+<div class="ctl">
+<input type="search" id="q" placeholder="Buscar (ej. Reparación, Sharpness)" aria-label="Buscar">
+<select id="obj" aria-label="Filtrar por objeto"></select>
+<select id="ord" aria-label="Ordenar"><option value="p">Más barato primero</option><option value="d">Más caro primero</option><option value="a">Nombre A-Z</option></select>
+<label class="chk"><input type="checkbox" id="cur"> Aldeano curado una vez</label>
+</div>
+<p class="mut" id="n" aria-live="polite"></p>
+<div class="grid" id="g"></div>
+<h2>Cómo conseguirlos</h2>
+<div class="tips">
+<div><h3>1. Crea el bibliotecario</h3><p>Pon un atril junto a un aldeano adulto sin trabajo.</p></div>
+<div><h3>2. Cambia el libro</h3><p>Si no te sirve y aún no has comerciado con él, rompe el atril y vuelve a ponerlo. Repite hasta que salga el que quieres.</p></div>
+<div><h3>3. Fíjalo</h3><p>Haz un intercambio (por ejemplo, 24 de papel por 1 esmeralda) y sus ofertas quedan guardadas.</p></div>
+<div><h3>4. Abarátalo</h3><p>Deja que un zombi lo convierta y cúralo con una poción arrojadiza de debilidad y una manzana dorada. En dificultad Difícil la conversión es segura.</p></div>
+</div>
+<h2>Lo que no vende</h2>
+<p>Velocidad de alma, Sigilo veloz y Ráfaga de viento se consiguen de otras formas, no con el bibliotecario.</p>
+<p class="mut">El reparto de libros por bioma es un experimento desactivado por defecto y no se incluye. La barra de cada nivel usa una escala de 0 a 64 esmeraldas. Los nombres en español pueden variar según el idioma del juego.</p>
+</section>
+<section id="v2" hidden>
+<div class="panel"><h2><span class="num">1</span>Elige qué vas a encantar</h2>
+<div id="items"></div></div>
+<div class="panel"><h2><span class="num">2</span><span id="itn"></span></h2>
+<p class="mut">Marca los encantamientos que quieres, a su nivel máximo. Al marcar uno se quitan los que no son compatibles.</p>
+<div class="picks" id="picks"></div></div>
+<div class="panel"><h2><span class="num">3</span>Sigue este orden en el yunque</h2>
+<div id="tot" aria-live="polite"></div>
+<div id="steps"></div></div>
+<p class="mut">Cálculo para Java, con el objeto y los libros nuevos (sin usos previos en yunque) y sin renombrar. El objeto o libro de la izquierda recibe; el de la derecha se consume. Ningún paso puede pasar de 39 niveles. La experiencia total supone que juntas justo los niveles de cada paso antes de hacerlo.</p>
+<h3>Antes de empezar</h3>
+<p>No uses el objeto en el yunque fuera de este orden: cada uso encarece el siguiente. Tus palomitas se guardan en este navegador.</p>
+<p class="mut">Velocidad de alma sale de bastiones y trueques con piglins, Sigilo veloz de ciudades antiguas y Ráfaga de viento de cámaras siniestras.</p>
+</section>
+</main>
+<script>
+const AR="Casco,Pechera,Pantalones,Botas",T="Pico,Hacha,Pala,Azada",ALL="Armadura,Herramientas y armas",R=["I","II","III","IV","V"];
+const dmg="Filo, Golpeo, Perdición de los artrópodos, Empalamiento, Densidad y Brecha (solo uno de estos)",pro="Las otras protecciones";
+// nombre, inglés, nivel máx, objetos, efecto, incompatible, tipo
+const D=[
+["Afinidad acuática","Aqua Affinity",1,"Casco","Picas bajo el agua a velocidad normal."],
+["Conductividad","Channeling",1,"Tridente","Invoca un rayo al golpear durante una tormenta.","Propulsión acuática"],
+["Fuego","Flame",1,"Arco","Las flechas prenden fuego."],
+["Infinidad","Infinity",1,"Arco","Disparas sin gastar flechas normales (necesitas una).","Reparación"],
+["Multidisparo","Multishot",1,"Ballesta","Lanza 3 proyectiles gastando 1.","Perforación"],
+["Toque de seda","Silk Touch",1,T,"El bloque cae tal cual.","Fortuna"],
+["Empuje","Knockback",2,"Espada,Lanza","Empuja más lejos al enemigo."],
+["Aspecto ígneo","Fire Aspect",2,"Espada,Maza,Lanza","Prende fuego al golpear."],
+["Retroceso","Punch",2,"Arco","Las flechas empujan más."],
+["Respiración","Respiration",3,"Casco","Aguantas más bajo el agua."],
+["Espinas","Thorns",3,AR,"Puede dañar a quien te ataca."],
+["Agilidad acuática","Depth Strider",3,"Botas","Te mueves más rápido en el agua.","Paso helado"],
+["Botín","Looting",3,"Espada,Lanza","Los enemigos sueltan más objetos."],
+["Filo arrasador","Sweeping Edge",3,"Espada","Más daño en el ataque de barrido."],
+["Irrompibilidad","Unbreaking",3,ALL,"El objeto se desgasta menos."],
+["Fortuna","Fortune",3,T,"Más drops de minerales y cultivos.","Toque de seda"],
+["Suerte marina","Luck of the Sea",3,"Caña de pescar","Más tesoros al pescar."],
+["Atracción","Lure",3,"Caña de pescar","Los peces pican antes."],
+["Lealtad","Loyalty",3,"Tridente","El tridente vuelve a ti.","Propulsión acuática"],
+["Propulsión acuática","Riptide",3,"Tridente","Te lanza con el tridente en agua o lluvia.","Lealtad y Conductividad"],
+["Carga rápida","Quick Charge",3,"Ballesta","Recarga más rápido."],
+["Embestida","Lunge",3,"Lanza","Te impulsa hacia delante al atacar con la estocada; gasta hambre."],
+["Protección","Protection",4,AR,"Reduce la mayoría del daño.",pro],
+["Protección contra el fuego","Fire Protection",4,AR,"Menos daño por fuego y menos tiempo ardiendo.",pro],
+["Protección contra explosiones","Blast Protection",4,AR,"Menos daño y empuje por explosiones.",pro],
+["Protección contra proyectiles","Projectile Protection",4,AR,"Menos daño de flechas y proyectiles.",pro],
+["Caída de pluma","Feather Falling",4,"Botas","Menos daño por caídas."],
+["Perforación","Piercing",4,"Ballesta","La flecha atraviesa enemigos.","Multidisparo"],
+["Brecha","Breach",4,"Maza","Reduce el efecto de la armadura enemiga.",dmg],
+["Filo","Sharpness",5,"Espada,Hacha,Lanza","Más daño cuerpo a cuerpo.",dmg],
+["Golpeo","Smite",5,"Espada,Hacha,Maza,Lanza","Más daño a no muertos.",dmg],
+["Perdición de los artrópodos","Bane of Arthropods",5,"Espada,Hacha,Maza,Lanza","Más daño a arañas y otros artrópodos.",dmg],
+["Eficiencia","Efficiency",5,T+",Tijeras","Picas y cortas más rápido."],
+["Poder","Power",5,"Arco","Más daño de flecha."],
+["Empalamiento","Impaling",5,"Tridente","Más daño a criaturas acuáticas.",dmg],
+["Densidad","Density",5,"Maza","Más daño cuanto más alto caes al golpear.",dmg],
+["Reparación","Mending",1,ALL,"La experiencia que recoges repara el objeto.","Infinidad",1],
+["Maldición de ligamiento","Curse of Binding",1,AR+",Élitros","No puedes quitarte la pieza hasta morir o romperla.","",2],
+["Maldición de desaparición","Curse of Vanishing",1,ALL,"El objeto desaparece si mueres.","",2],
+["Paso helado","Frost Walker",2,"Botas","Congela el agua bajo tus pies.","Agilidad acuática",1]];
+const $=id=>document.getElementById(id);
+const FL={"Casco":"Armadura","Pechera":"Armadura","Pantalones":"Armadura","Botas":"Armadura"};
+function price(l,t){const m=t?2:1;let a=Math.min(64,(2+3*l)*m),b=Math.min(64,(6+13*l)*m);if($("cur").checked){a=Math.max(1,a-25);b=Math.max(1,b-25)}return[a,b]}
+const rng=([a,b])=>a===b?""+a:a+"–"+b;
+const objs=["Armadura","Casco","Pechera","Pantalones","Botas","Espada","Hacha","Maza","Lanza","Arco","Ballesta","Tridente","Caña de pescar","Pico","Pala","Azada","Tijeras","Élitros"];
+$("obj").innerHTML='<option value="">Todos los objetos</option>'+objs.map(o=>`<option>${o}</option>`).join("");
+function fits(d,o){if(!o)return true;const s=d[3];if(s===ALL)return true;const l=s.split(",");return l.includes(o)||(o==="Armadura"&&l.some(x=>FL[x]))}
+const nm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function draw(){
+const open=new Set([...document.querySelectorAll("details[open]")].map(e=>e.dataset.k));
+const q=nm($("q").value.trim()),o=$("obj").value,s=$("ord").value;
+const tot=d=>[price(1,d[6])[0],price(d[2],d[6])[1]];
+const L=D.filter(d=>nm(d[0]+" "+d[1]).includes(q)&&fits(d,o)).sort((a,b)=>{if(s==="a")return a[0].localeCompare(b[0],"es");const x=tot(a),y=tot(b),r=x[1]-y[1]||x[0]-y[0];return s==="p"?r:-r});
+$("n").textContent=L.length?`${L.length} de ${D.length} libros. Precios en esmeraldas${$("cur").checked?" con el descuento de curación (−25, mínimo 1)":" sin descuentos"}.`:"Ningún libro coincide. Cambia la búsqueda o el objeto.";
+$("g").innerHTML=L.map(d=>{const[n,en,max,ob,ef,inc,t]=d;let rows="";
+for(let l=1;l<=max;l++){const p=price(l,t);rows+=`<div class="row"><span>${R[l-1]}</span><span class="tr"><i style="left:${p[0]/64*100}%;width:${Math.max(1.5,(p[1]-p[0])/64*100)}%"></i></span><span class="pr">${rng(p)}</span></div>`}
+const gr=new Set(ob.split(",").map(x=>["Casco","Pechera","Pantalones","Botas","Élitros","Armadura"].includes(x)?"A":["Espada","Lanza","Maza","Arco","Ballesta","Tridente"].includes(x)?"W":"T"));const c=t===2?"C":ob===ALL||gr.size>1?"G":[...gr][0];
+return `<details data-k="${en}" class="c${c}" ${open.has(en)?"open":""}><summary><span class="book" aria-hidden="true"></span><span class="info"><h3>${n}</h3><span class="en">${en} · máx. ${R[max-1]}${t===1?" · tesoro":t===2?" · maldición":""}</span><br><span class="pr">${rng(tot(d))} esmeraldas</span></span></summary><div class="body"><p>${ef}</p><dl><dt>Precio por nivel</dt><dd>${rows}</dd><dt>Se aplica a</dt><dd>${(ob===ALL?"Casi cualquier objeto con durabilidad":ob).split(",").map(x=>`<span class="tag">${x}</span>`).join("")}</dd><dt>Incompatible con</dt><dd>${inc||"Ninguno"}</dd></dl></div></details>`}).join("")}
+["q","obj","ord","cur"].forEach(i=>$(i).addEventListener("input",draw));draw();
+// yunque: nombre, nivel máximo, multiplicador del libro
+const E={pr:["Protección",4,1],fp:["Protección contra el fuego",4,1],bp:["Protección contra explosiones",4,2],pp:["Protección contra proyectiles",4,1],ff:["Caída de pluma",4,1],th:["Espinas",3,4],re:["Respiración",3,2],aa:["Afinidad acuática",1,2],ds:["Agilidad acuática",3,2],fw:["Paso helado",2,2],ss:["Velocidad de alma",3,4],sn:["Sigilo veloz",3,4],sh:["Filo",5,1],sm:["Golpeo",5,1],ba:["Perdición de los artrópodos",5,1],kb:["Empuje",2,1],fa:["Aspecto ígneo",2,2],lo:["Botín",3,2],sw:["Filo arrasador",3,2],lg:["Embestida",3,1],de:["Densidad",5,1],br:["Brecha",4,2],wb:["Ráfaga de viento",3,2],ef:["Eficiencia",5,1],st:["Toque de seda",1,4],fo:["Fortuna",3,2],po:["Poder",5,1],pu:["Retroceso",2,2],fl:["Fuego",1,2],in:["Infinidad",1,4],mu:["Multidisparo",1,2],pi:["Perforación",4,1],qc:["Carga rápida",3,1],im:["Empalamiento",5,2],ly:["Lealtad",3,1],ch:["Conductividad",1,4],rp:["Propulsión acuática",3,2],lk:["Suerte marina",3,2],lu:["Atracción",3,2],un:["Irrompibilidad",3,1],me:["Reparación",1,2],cb:["Maldición de ligamiento",1,4],cv:["Maldición de desaparición",1,4]};
+const X=[["pr","fp","bp","pp"],["sh","sm","ba","im","de","br"],["fo","st"],["ds","fw"],["in","me"],["mu","pi"],["rp","ly"],["rp","ch"]];
+const base="un me cv",prot="pr fp bp pp",head=prot+" re aa th cb "+base,tool="ef fo st "+base;
+// grupo, nombre, permitidos, recomendados
+const I=[
+["Armadura","Casco",head,"pr re aa un me"],["Armadura","Caparazón de tortuga",head,"pr re aa un me"],["Armadura","Pechera",prot+" th cb "+base,"pr un me"],["Armadura","Pantalones",prot+" th sn cb "+base,"pr sn un me"],["Armadura","Botas",prot+" ff ds fw ss th cb "+base,"pr ff ds ss un me"],["Armadura","Élitros","cb "+base,"un me"],
+["Armas","Espada","sh sm ba kb fa lo sw "+base,"sh lo sw fa un me"],["Armas","Lanza","sh sm ba kb fa lo lg "+base,"sh lo lg un me"],["Armas","Maza","de br wb sm ba fa "+base,"de wb fa un me"],["Armas","Arco","po pu fl in "+base,"po fl in un"],["Armas","Ballesta","mu pi qc "+base,"mu qc un me"],["Armas","Tridente","im ly ch rp "+base,"im ly ch un me"],
+["Herramientas","Pico",tool,"ef fo un me"],["Herramientas","Hacha","sh sm ba "+tool,"ef sh st un me"],["Herramientas","Pala",tool,"ef st un me"],["Herramientas","Azada",tool,"ef fo un me"],["Herramientas","Tijeras","ef "+base,"ef un me"],["Herramientas","Caña de pescar","lk lu "+base,"lk lu un me"],
+["Otros","Escudo",base,"un me"],["Otros","Mechero",base,"un me"],["Otros","Cepillo",base,"un me"],["Otros","Caña con zanahoria",base,"un me"],["Otros","Caña con hongo distorsionado",base,"un me"],["Otros","Brújula","cv","cv"],["Otros","Brújula de recuperación","cv","cv"],["Otros","Calabaza tallada","cb cv","cv"],["Otros","Cabezas y cráneos","cb cv","cv"]];
+const label=k=>E[k][0]+(E[k][1]>1?" "+R[E[k][1]-1]:"");
+const xp=l=>l<=16?l*l+6*l:l<=31?2.5*l*l-40.5*l+360:4.5*l*l-162.5*l+2220;
+function solve(keys){
+const n=keys.length,N=1<<n,val=Array(N).fill(0);
+for(let m=1;m<N;m++){const i=31-Math.clz32(m),e=E[keys[i]];val[m]=val[m^(1<<i)]+e[1]*e[2]}
+const B=Array.from({length:N},()=>[]),T=Array.from({length:N},()=>[]);
+T[0][0]={x:0,lv:0};
+const join=(dst,m,L,w1,R2,b,w2,sub)=>{const c=(1<<w1)-1+(1<<w2)-1+val[sub];if(c>39)return;const w=Math.max(w1,w2)+1,x=L.x+R2.x+xp(c),lv=L.lv+R2.lv+c;const o=dst[m][w];if(!o||x<o.x||(x===o.x&&lv<o.lv))dst[m][w]={x,lv,c,L,R:R2}};
+for(let m=1;m<N;m++){
+if(!(m&(m-1)))B[m][0]={x:0,lv:0,m};
+for(let s=m;s;s=(s-1)&m){const a=m^s;
+if(a)B[a].forEach((A,w1)=>A&&B[s].forEach((C,w2)=>C&&join(B,m,A,w1,C,0,w2,s)));
+T[a].forEach((A,w1)=>A&&B[s].forEach((C,w2)=>C&&join(T,m,A,w1,C,0,w2,s)))}
+B[m].forEach(o=>o&&(o.m=m));T[m].forEach(o=>o&&(o.m=m,o.item=true))}
+T[0][0].m=0;T[0][0].item=true;
+return T[N-1].filter(Boolean).sort((a,b)=>a.x-b.x||a.lv-b.lv)[0]}
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let cur=0,sel;
+function pick(i){cur=i;sel=new Set(store.get("sel"+i)||I[i][3].split(" "));anvil()}
+const P={helm:"M5 19V11a7 7 0 0 1 14 0v8h-4v-6H9v6z",shell:"M3 16a9 9 0 0 1 18 0zM9 16l1-8M15 16l-1-8",chest:"M4 5l5-2 3 3 3-3 5 2-2 6h-1v10H7V11H6z",legs:"M6 3h12l1 18h-5l-2-11-2 11H5z",boot:"M7 3h6v11l7 3v4H7z",wing:"M11 4C6 4 3 9 3 21l8-7zM13 4c5 0 8 5 8 17l-8-7z",sword:"M20 4l-10 10M20 4v5l-8 8M20 4h-5l-8 8M5 14l5 5M7 17l-4 4",spear:"M4 20L15 9M14 5l7-2-2 7-3-2z",mace:"M4 20l9-9M12 5h7v7h-7z",bow:"M6 3c12 3 12 15 0 18M6 3v18M3 12h17",cross:"M4 20L17 7M8 5c6 0 11 5 11 11M17 7l3-3",trident:"M12 22V3M5 5c0 8 14 8 14 0",pick:"M4 9c5-6 11-6 16 0M12 5v17",axe:"M9 21L15 4M14 4c6 0 7 7 3 10l-5-3z",shovel:"M12 3v12M9 3h6M8 14h8v3l-4 5-4-5z",hoe:"M10 22L14 4H6v4",shear:"M6 18L18 3M18 18L6 3M5 21a2 2 0 1 0 0-4M19 21a2 2 0 1 0 0-4",rod:"M3 21L17 3v12a2 2 0 0 1-4 0",shield:"M4 4h16v7c0 6-4 9-8 11-4-2-8-5-8-11z",fire:"M12 3c5 6 7 8 7 12a7 7 0 0 1-14 0c0-3 3-4 3-7 2 1 3 2 4-5z",brush:"M12 3v8M8 11h8v4H8zM8 15v6M12 15v6M16 15v6",compass:"M12 3a9 9 0 1 0 .1 0M15 9l-2 4-4 2 2-4z",head:"M5 5h14v14H5zM8 10h2M14 10h2M9 15h6"};
+const IC="helm shell chest legs boot wing sword spear mace bow cross trident pick axe shovel hoe shear rod shield fire brush rod rod compass compass head head".split(" ");
+const CL={Armadura:"cA",Armas:"cW",Herramientas:"cT",Otros:"cC"};
+function anvil(){
+const [,name,allow]=I[cur];
+$("items").innerHTML=["Armadura","Armas","Herramientas","Otros"].map(g=>`<div class="gl">${g}</div><div class="items">${I.map((it,i)=>it[0]===g?`<button class="${CL[g]}" data-i="${i}" aria-pressed="${i===cur}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[IC[i]]}"/></svg>${it[1]}</button>`:"").join("")}</div>`).join("");
+$("itn").textContent=name;
+$("picks").innerHTML=allow.split(" ").map(k=>`<label><input type="checkbox" value="${k}" ${sel.has(k)?"checked":""}> ${label(k)}</label>`).join("");
+const keys=allow.split(" ").filter(k=>sel.has(k));
+if(!keys.length){$("tot").textContent="Marca al menos un encantamiento.";$("steps").innerHTML="";return}
+const best=solve(keys);
+if(!best){$("tot").textContent="Esta combinación resulta demasiado cara para el yunque. Quita alguno.";$("steps").innerHTML="";return}
+const steps=[];
+const desc=o=>{const names=keys.filter((k,i)=>o.m>>i&1).map(label).join(", ");return o.item?name+(names?": "+names:" sin encantar"):"Libro: "+names};
+(function walk(o){if(!o.L)return;walk(o.L);walk(o.R);steps.push(o)})(best);
+const key="done"+cur+":"+keys.join(""),done=new Set(store.get(key)||[]);
+const next=steps.findIndex((o,i)=>!done.has(i));
+$("tot").innerHTML=`<div class="stats"><div><b>${steps.length}</b>${steps.length===1?"paso":"pasos"}</div><div><b>${best.lv}</b>niveles sumados</div><div><b>${Math.round(best.x)}</b>puntos de XP</div></div><div class="bar"><i style="width:${done.size/steps.length*100}%"></i></div><p class="mut">${next<0?"Terminado: ya hiciste todos los pasos.":done.size+" de "+steps.length+" pasos hechos. Marca cada uno al terminarlo."}</p>`;
+const slot=(t,o,extra)=>`<div class="slot ${extra||(o.item?"obj":"lib")}"><small>${t}</small>${desc(o)}</div>`;
+$("steps").innerHTML=steps.map((o,i)=>`<div class="step ${done.has(i)?"done":""} ${i===next?"next":""}"><header><label><input type="checkbox" data-s="${i}" ${done.has(i)?"checked":""}> <b>Paso ${i+1}</b> ${i===next?'<span class="badge">Te toca este</span>':""}</label><span class="pr">Cuesta ${o.c} niveles</span></header><div class="anvil">${slot("Ranura izquierda",o.L)}<span class="plus">+</span>${slot("Ranura derecha",o.R)}<span class="plus">=</span>${slot("Te queda",o,"res")}</div></div>`).join("");
+$("steps").onchange=e=>{const i=+e.target.dataset.s;e.target.checked?done.add(i):done.delete(i);store.set(key,[...done]);anvil()}}
+$("items").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(+b.dataset.i)});
+$("picks").addEventListener("change",e=>{const k=e.target.value;if(e.target.checked){X.forEach(g=>{if(g.includes(k))g.forEach(o=>sel.delete(o))});sel.add(k)}else sel.delete(k);store.set("sel"+cur,[...sel]);anvil()});
+function view(){const y=location.hash==="#yunque";$("v1").hidden=y;$("v2").hidden=!y;$("t1").setAttribute("aria-pressed",!y);$("t2").setAttribute("aria-pressed",y)}
+$("t1").onclick=()=>{location.hash="libros"};$("t2").onclick=()=>{location.hash="yunque"};
+addEventListener("hashchange",view);view();pick(0);
+</script>
+
+</body></html>
